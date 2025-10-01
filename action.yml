@@ -1,0 +1,35 @@
+name: 'Atlas Proof'
+description: 'Validate trace-spec alignment for FlowSpec definitions'
+author: 'ChoreoAtlas'
+
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  flowspec:
+    description: 'Path to FlowSpec YAML file'
+    required: true
+  trace:
+    description: 'Path to trace JSON file'
+    required: true
+  threshold:
+    description: 'Match rate threshold (0.0-1.0)'
+    required: false
+    default: '0.90'
+  format:
+    description: 'Output format (json or text)'
+    required: false
+    default: 'json'
+
+outputs:
+  matchRate:
+    description: 'Calculated match rate (0.0-1.0)'
+  missing_count:
+    description: 'Number of missing steps'
+  passed:
+    description: 'Whether validation passed (true/false)'
+
+runs:
+  using: 'node20'
+  main: 'entrypoint.js'
