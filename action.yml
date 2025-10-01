@@ -32,4 +32,4 @@ outputs:
 
 runs:
   using: 'node20'
-  main: 'entrypoint.js'
+  main: 'dist/index.js'
