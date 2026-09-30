@@ -4,7 +4,7 @@ GitHub Action for validating FlowSpec-Trace alignment in your CI/CD pipeline.
 
 ## What It Does
 
-This action compares runtime traces against FlowSpec definitions to ensure your distributed system's behavior matches its specification. It calculates a match rate and fails the workflow if alignment drops below a configurable threshold.
+This action checks whether the operations listed in a FlowSpec are present in a trace. It calculates a match rate and fails the workflow if the rate is below a configurable threshold. It does not check step order, timing, causality, or ServiceSpec conditions.
 
 ## Usage
 
@@ -149,7 +149,7 @@ steps:
 This action follows ChoreoAtlas's **non-invasive philosophy**:
 
 - ✅ Adds validation without modifying existing code
-- ✅ Works with any trace format (just map to required schema)
+- ✅ Accepts the JSON `steps` format shown below; convert other trace formats before use
 - ✅ Runs independently in CI - no runtime dependencies
 - ✅ Fails fast when alignment breaks
 
@@ -201,6 +201,6 @@ Apache-2.0
 
 ## Links
 
-- [ChoreoAtlas Website](https://choreoatlas.com)
-- [Documentation](https://choreoatlas.io/docs)
+- [ChoreoAtlas Website](https://cq365.eu.org/)
+- [Documentation](https://cq365.eu.org/docs/)
 - [CLI Repository](https://github.com/choreoatlas2025/cli)
